@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ukraine Help Netherlands – Hulp vanuit Nederland</title>
+  <title>Ukraine Hope One – Gratitude in Action</title>
   <style>
     :root {
       --ua-blue: #0057B7;
       --ua-blue-dark: #004494;
       --ua-yellow: #FFD700;
-      --bg-light: #f4f6f9;
       --text-dark: #1f2937;
-      --text-muted: #4b5563;
+      --text-muted: #374151;
       --white: #ffffff;
     }
 
@@ -23,26 +22,37 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-light);
+      background-image: linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)), url('achtergrond.png');
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
       color: var(--text-dark);
       line-height: 1.6;
+      min-height: 100vh;
     }
 
     /* Bovenste header */
     header {
-      background: linear-gradient(135deg, var(--ua-blue) 0%, var(--ua-blue-dark) 100%);
+      background: linear-gradient(135deg, rgba(0, 87, 183, 0.95) 0%, rgba(0, 68, 148, 0.95) 100%);
       color: var(--white);
-      padding: 1.5rem 2rem;
+      padding: 1.15rem 2rem;
       border-bottom: 5px solid var(--ua-yellow);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 1rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .logo-group {
+      display: flex;
+      flex-direction: column;
     }
 
     .logo {
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       font-weight: 800;
       letter-spacing: -0.5px;
     }
@@ -52,8 +62,39 @@
     }
 
     .header-tagline {
-      font-size: 0.95rem;
-      opacity: 0.9;
+      font-size: 0.9rem;
+      opacity: 0.95;
+      font-weight: 500;
+    }
+
+    /* Taalknoppen */
+    .lang-switcher {
+      display: flex;
+      gap: 0.4rem;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 0.35rem;
+      border-radius: 8px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--white);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .lang-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .lang-btn.active {
+      background: var(--ua-yellow);
+      color: #111827;
     }
 
     /* Hoofdindeling met linker- en rechterbalk */
@@ -66,12 +107,17 @@
       padding: 0 1.5rem;
     }
 
+    /* Licht transparante blokken zodat de achtergrondfoto zichtbaar blijft */
+    .sidebar, .card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(6px);
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    }
+
     /* Zijbalken (Links & Rechts) */
     .sidebar {
-      background: var(--white);
-      border-radius: 10px;
       padding: 1.25rem;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
       height: fit-content;
       position: sticky;
       top: 1.5rem;
@@ -100,12 +146,12 @@
       color: var(--text-dark);
       text-decoration: none;
       border-radius: 6px;
-      font-weight: 500;
+      font-weight: 600;
       transition: background 0.2s, color 0.2s;
     }
 
     .nav-list a:hover {
-      background-color: #eef4fc;
+      background-color: rgba(0, 87, 183, 0.12);
       color: var(--ua-blue);
     }
 
@@ -117,10 +163,7 @@
     }
 
     .card {
-      background: var(--white);
-      border-radius: 10px;
       padding: 2rem;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     }
 
     .hero {
@@ -153,7 +196,7 @@
     }
 
     .info-box {
-      background: var(--bg-light);
+      background: rgba(244, 246, 249, 0.85);
       padding: 1rem;
       border-radius: 8px;
       border-top: 3px solid var(--ua-blue);
@@ -196,7 +239,7 @@
       font-size: 0.9rem;
       margin-bottom: 0.85rem;
       padding-bottom: 0.85rem;
-      border-bottom: 1px solid #e5e7eb;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
     }
 
     .status-item:last-child {
@@ -207,10 +250,14 @@
 
     footer {
       text-align: center;
-      padding: 2rem;
-      color: var(--text-muted);
+      padding: 1.25rem;
+      color: var(--text-dark);
+      font-weight: 600;
       font-size: 0.9rem;
-      margin-top: 2rem;
+      margin: 2rem auto 1rem;
+      max-width: 1400px;
+      background: rgba(255, 255, 255, 0.82);
+      border-radius: 10px;
     }
 
     /* Responsive voor tablets en mobiel */
@@ -230,81 +277,76 @@
 <body>
 
   <header>
-    <div class="logo">Ukraine Help <span>Netherlands</span></div>
-    <div class="header-tagline">Directe humanitaire hulp &amp; ondersteuning vanuit Nederland</div>
+    <div class="logo-group">
+      <div class="logo">Ukraine <span>Hope One</span></div>
+      <div class="header-tagline">People Helping People &bull; Gratitude in Action</div>
+    </div>
+    <div class="lang-switcher" role="group" aria-label="Taalkeuze">
+      <button class="lang-btn active" data-lang="nl" onclick="setLanguage('nl')">🇳🇱 NL</button>
+      <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">🇬🇧 EN</button>
+      <button class="lang-btn" data-lang="ua" onclick="setLanguage('ua')">🇺🇦 UA</button>
+    </div>
   </header>
 
   <div class="layout-container">
     
     <!-- LINKER ZIJBALK (Navigatie) -->
     <aside class="sidebar">
-      <h3>Menu</h3>
+      <h3 data-i18n="menu_title">Menu</h3>
       <ul class="nav-list">
-        <li><a href="#missie">Onze Missie</a></li>
-        <li><a href="#hulpgoederen">Hulpgoederen &amp; Transport</a></li>
-        <li><a href="#vrijwilligers">Vrijwilligerswerk</a></li>
-        <li><a href="#contact">Contact &amp; Gegevens</a></li>
+        <li><a href="#missie" data-i18n="nav_mission">Onze Missie</a></li>
+        <li><a href="#hulpgoederen" data-i18n="nav_help">Hulp &amp; Ondersteuning</a></li>
+        <li><a href="#vrijwilligers" data-i18n="nav_join">Doe Mee</a></li>
+        <li><a href="#contact" data-i18n="nav_contact">Contact &amp; Gegevens</a></li>
       </ul>
     </aside>
 
     <!-- MIDDENKOLOM (Hoofdinhoud) -->
     <main class="main-content">
       <section id="missie" class="card hero">
-        <h1>Samen bouwen aan directe steun voor Oekraïne</h1>
-        <p>Vanuit Nederland organiseren wij transporten, verzamelen we essentiële hulpgoederen en bieden we praktische ondersteuning waar die het hardst nodig is.</p>
-        <p><em>(Pas deze tekst eenvoudig aan met jullie eigen verhaal, foto's en actuele projecten.)</em></p>
+        <h1 data-i18n="hero_title">People Helping People – Steun vanuit Nederland</h1>
+        <p data-i18n="hero_text">Vanuit Nederland zetten wij ons direct in voor Oekraïense militairen en burgers. Met rolstoelen, medische hulpmiddelen, revalidatie en persoonlijke aandacht brengen wij hoop en praktische hulp in actie.</p>
       </section>
 
       <section id="hulpgoederen" class="card">
-        <h2>Wat wij doen</h2>
-        <p>Onze hulp richt zich op snelle, transparante en directe levering aan lokale partners en gemeenschappen.</p>
+        <h2 data-i18n="what_title">Wat wij doen</h2>
+        <p data-i18n="what_intro">Onze ondersteuning is direct, mensgericht en gericht op zowel herstel als dagelijkse benodigdheden.</p>
         <div class="grid-2">
           <div class="info-box">
-            <h4>Hulptransporten</h4>
-            <p>Inzameling en vervoer van medische middelen, generatoren, kleding en voedselpakketten vanuit Nederland.</p>
+            <h4 data-i18n="box1_title">Rolstoelen &amp; Mobiliteit</h4>
+            <p data-i18n="box1_text">Inzameling en levering van rolstoelen en hulpmiddelen voor gewonde militairen en burgers.</p>
           </div>
           <div class="info-box">
-            <h4>Lokale Ondersteuning</h4>
-            <p>Hulp bij opvang, integratie en praktische benodigdheden voor ontheemden in Nederland en ter plaatse.</p>
+            <h4 data-i18n="box2_title">Transport &amp; Medische Hulp</h4>
+            <p data-i18n="box2_text">Direct vervoer van medische benodigdheden, apparatuur en dagelijkse levensbehoeften vanuit Nederland.</p>
+          </div>
+          <div class="info-box">
+            <h4 data-i18n="box3_title">Revalidatie &amp; Activiteiten</h4>
+            <p data-i18n="box3_text">Ondersteuning bij herstel, sociale bijeenkomsten en mentale kracht voor revaliderende militairen.</p>
+          </div>
+          <div class="info-box">
+            <h4 data-i18n="box4_title">Menselijke Steun &amp; Community</h4>
+            <p data-i18n="box4_text">Persoonlijke betrokkenheid en een sterk netwerk dat mensen in Nederland en Oekraïne verbindt.</p>
           </div>
         </div>
       </section>
 
       <section id="vrijwilligers" class="card">
-        <h2>Doe mee als vrijwilliger of partner</h2>
-        <p>Heb je opslagruimte, vervoer, tijd om dozen in te pakken of wil je als organisatie samenwerken? Neem direct contact met ons op via de gegevens hieronder.</p>
+        <h2 data-i18n="join_title">Steun Oekraïense militairen en burgers</h2>
+        <p data-i18n="join_text">Wil je bijdragen met hulpmiddelen, vervoer, een donatie of als vrijwilliger? Neem gerust contact met ons op om samen het verschil te maken.</p>
       </section>
 
       <section id="contact" class="card">
-        <h2>Contactgegevens</h2>
-        <p><strong>E-mail:</strong> info@ukrhelpnetherlands.orgn.nl<br>
-        <strong>Locatie:</strong> Nederland<br>
-        <strong>KVK / ANBI:</strong> [Vul hier eventueel jullie gegevens in]</p>
+        <h2 data-i18n="contact_title">Contactgegevens</h2>
+        <p><strong data-i18n="contact_org_label">Organisatie:</strong> Ukraine Hope One<br>
+        <strong>E-mail:</strong> info@ukrhelpnetherlands.orgn.nl<br>
+        <strong data-i18n="contact_loc_label">Locatie:</strong> <span data-i18n="contact_loc_val">Nederland</span></p>
       </section>
     </main>
 
     <!-- RECHTER ZIJBALK (Acties & Updates) -->
     <aside class="sidebar">
-      <h3>Direct Helpen</h3>
-      <a href="#contact" class="btn btn-primary">Doneer Nu</a>
-      <a href="#vrijwilligers" class="btn btn-secondary">Word Vrijwilliger</a>
+      <h3 data-i18n="right_help_title">Direct Helpen</h3>
+      <a href="#contact" class="btn btn-primary" data-i18n="btn_donate">Doneer Nu</a>
+      <a href="#vrijwilligers" class="btn btn-secondary" data-i18n="btn_volunteer">Word Vrijwilliger</a>
 
-      <h3 style="margin-top: 1.5rem;">Actuele Status</h3>
-      <div class="status-item">
-        <strong>Volgend transport:</strong><br>
-        In voorbereiding – nog ruimte voor medische hulpmiddelen.
-      </div>
-      <div class="status-item">
-        <strong>Meest gevraagd:</strong><br>
-        EHBO-kits, warme dekens, powerbanks en houdbaar voedsel.
-      </div>
-    </aside>
-
-  </div>
-
-  <footer>
-    &copy; 2026 Ukraine Help Netherlands (ukrhelpnetherlands.orgn.nl)
-  </footer>
-
-</body>
-</html>
