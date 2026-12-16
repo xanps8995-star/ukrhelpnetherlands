@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ukraine Hope One – People Helping People. Hulp, inzameling en ondersteuning voor Oekraïense militairen en burgers vanuit Nederland.">
   <title>Ukraine Hope One – Gratitude in Action</title>
   <style>
-    :root { --blue: #0057B7; --yellow: #FFD700; --dark: #111827; }
+    :root { --blue: #0057B7; --yellow: #FFD700; --dark: #111827; --soft-blue: #eaf3ff; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: system-ui, -apple-system, sans-serif;
       color: var(--dark);
@@ -15,7 +17,7 @@
       background: url('achtergrond.png') center top / cover fixed no-repeat #dbeafe;
     }
     header {
-      background: rgba(0, 87, 183, 0.92);
+      background: rgba(0, 87, 183, 0.94);
       color: #fff;
       padding: 1rem 2rem;
       border-bottom: 5px solid var(--yellow);
@@ -27,84 +29,83 @@
     }
     .logo { font-size: 1.5rem; font-weight: 800; }
     .logo span { color: var(--yellow); }
-    .lang-switcher { display: flex; gap: 0.4rem; }
+    .lang-switcher { display: flex; gap: 0.4rem; flex-wrap: wrap; }
     .lang-btn {
-      background: rgba(0,0,0,0.25);
-      color: #fff;
-      border: none;
-      padding: 0.4rem 0.7rem;
-      border-radius: 6px;
-      font-weight: 700;
-      cursor: pointer;
+      background: rgba(0,0,0,0.25); color: #fff; border: 1px solid rgba(255,255,255,.25);
+      padding: 0.45rem 0.75rem; border-radius: 6px; font-weight: 700; cursor: pointer;
     }
-    .lang-btn.active { background: var(--yellow); color: var(--dark); }
+    .lang-btn.active { background: var(--yellow); color: var(--dark); border-color: var(--yellow); }
     .container {
-      display: grid;
-      grid-template-columns: 230px 1fr 250px;
-      gap: 1.5rem;
-      max-width: 1380px;
-      margin: 1.5rem auto;
-      padding: 0 1.25rem;
+      display: grid; grid-template-columns: 250px minmax(0, 1fr) 270px;
+      gap: 1.25rem; max-width: 1480px; margin: 1.5rem auto; padding: 0 1.25rem;
+      align-items: start;
     }
     .box {
-      background: rgba(255, 255, 255, 0.80);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      border-radius: 10px;
-      padding: 1.5rem;
+      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px); border-radius: 10px; padding: 1.35rem;
       box-shadow: 0 4px 16px rgba(0,0,0,0.15);
     }
-    .sidebar { height: fit-content; position: sticky; top: 1.5rem; }
-    h1, h2, h3 { color: var(--blue); margin-bottom: 0.75rem; }
-    h3 { border-bottom: 2px solid var(--yellow); padding-bottom: 0.3rem; font-size: 1.05rem; }
+    .sidebar { height: fit-content; position: sticky; top: 1rem; }
+    h1, h2, h3 { color: var(--blue); margin-bottom: 0.7rem; line-height: 1.25; }
+    h1 { font-size: clamp(1.5rem, 2.5vw, 2rem); }
+    h2 { font-size: 1.45rem; }
+    h3 { border-bottom: 2px solid var(--yellow); padding-bottom: 0.35rem; font-size: 1.05rem; margin-top: 1.1rem; }
+    h3:first-child { margin-top: 0; }
+    h4 { color: var(--blue); margin-bottom: .35rem; }
+    p { margin-bottom: .55rem; }
     .nav { list-style: none; }
     .nav a {
-      display: block;
-      padding: 0.5rem 0.7rem;
-      color: var(--dark);
-      text-decoration: none;
-      font-weight: 600;
-      border-radius: 6px;
+      display: block; padding: 0.48rem 0.65rem; color: var(--dark); text-decoration: none;
+      font-weight: 650; border-radius: 6px;
     }
     .nav a:hover { background: rgba(0,87,183,0.12); }
-    .main { display: flex; flex-direction: column; gap: 1.5rem; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
-    .sub-box { background: rgba(255,255,255,0.75); padding: 1rem; border-radius: 8px; border-top: 3px solid var(--blue); }
+    .main { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .sub-box { background: rgba(255,255,255,0.82); padding: 1rem; border-radius: 8px; border-top: 3px solid var(--blue); }
+    .sub-box p, .side-copy { font-size: .94rem; }
+    .side-section { padding: .8rem 0; border-bottom: 1px solid rgba(0,87,183,.15); }
+    .side-section:last-child { border-bottom: 0; padding-bottom: 0; }
+    .side-section h4 { font-size: .98rem; }
     .btn {
-      display: block;
-      text-align: center;
-      padding: 0.7rem;
-      border-radius: 6px;
-      font-weight: 700;
-      text-decoration: none;
-      margin-bottom: 0.7rem;
+      display: block; text-align: center; padding: 0.68rem .8rem; border-radius: 6px;
+      font-weight: 750; text-decoration: none; margin: .55rem 0; transition: transform .15s, opacity .15s;
     }
+    .btn:hover { transform: translateY(-1px); opacity: .9; }
     .btn-yellow { background: var(--yellow); color: var(--dark); }
     .btn-blue { background: var(--blue); color: #fff; }
+    .btn-light { background: var(--soft-blue); color: var(--blue); border: 1px solid rgba(0,87,183,.2); }
+    .notice { background: #fff8d8; border-left: 4px solid var(--yellow); padding: .8rem; border-radius: 6px; font-size: .9rem; }
+    .small { font-size: .86rem; }
+    .contact-line { overflow-wrap: anywhere; }
     footer {
-      text-align: center;
-      max-width: 1380px;
-      margin: 1.5rem auto;
-      padding: 1rem;
-      font-weight: 700;
+      text-align: center; max-width: 1480px; margin: 1.5rem auto; padding: 1rem;
+      font-weight: 650;
     }
-    @media (max-width: 960px) {
+    a { color: var(--blue); }
+    @media (max-width: 1050px) {
+      .container { grid-template-columns: 220px minmax(0, 1fr); }
+      .right-sidebar { position: static; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; }
+      .right-sidebar > h3 { grid-column: 1 / -1; }
+    }
+    @media (max-width: 720px) {
+      header { padding: 1rem; }
       .container, .grid { grid-template-columns: 1fr; }
       .sidebar { position: static; }
+      .right-sidebar { display: block; grid-column: auto; }
+      .box { padding: 1.1rem; }
     }
   </style>
 </head>
 <body>
-
   <header>
     <div>
       <div class="logo">Ukraine <span>Hope One</span></div>
-      <small>People Helping People &bull; Gratitude in Action</small>
+      <small>People Helping People • Gratitude in Action</small>
     </div>
-    <div class="lang-switcher">
-      <button class="lang-btn active" onclick="setLang('nl', this)">NL</button>
-      <button class="lang-btn" onclick="setLang('en', this)">EN</button>
-      <button class="lang-btn" onclick="setLang('ua', this)">UA</button>
+    <div class="lang-switcher" aria-label="Choose language">
+      <button class="lang-btn active" type="button" onclick="setLang('nl', this)">NL</button>
+      <button class="lang-btn" type="button" onclick="setLang('en', this)">EN</button>
+      <button class="lang-btn" type="button" onclick="setLang('ua', this)">UA</button>
     </div>
   </header>
 
@@ -114,100 +115,310 @@
       <ul class="nav">
         <li><a href="#missie" data-t="n1">Onze Missie</a></li>
         <li><a href="#hulp" data-t="n2">Wat Wij Doen</a></li>
+        <li><a href="#inzameling" data-t="n5">Inzameling</a></li>
         <li><a href="#meedoen" data-t="n3">Doe Mee</a></li>
+        <li><a href="#transparantie" data-t="n6">Samen & transparant</a></li>
+        <li><a href="#veelgestelde-vragen" data-t="n7">Veelgestelde vragen</a></li>
         <li><a href="#contact" data-t="n4">Contact</a></li>
       </ul>
+
+      <h3 data-t="leftTitle">Waar hulp nodig is</h3>
+      <div class="side-section">
+        <h4 data-t="left1t">Mobiliteit en zelfstandigheid</h4>
+        <p class="side-copy" data-t="left1p">Rolstoelen, rollators, krukken en andere hulpmiddelen helpen mensen hun zelfstandigheid terug te krijgen.</p>
+      </div>
+      <div class="side-section">
+        <h4 data-t="left2t">Medische en dagelijkse benodigdheden</h4>
+        <p class="side-copy" data-t="left2p">We brengen hulpvragen en beschikbare materialen bij elkaar en kijken wat veilig en bruikbaar vervoerd kan worden.</p>
+      </div>
+      <div class="side-section">
+        <h4 data-t="left3t">Menselijke aandacht</h4>
+        <p class="side-copy" data-t="left3p">Een bezoek, een luisterend oor en contact blijven belangrijk tijdens herstel en revalidatie.</p>
+      </div>
     </aside>
 
     <main class="main">
       <section id="missie" class="box">
         <h1 data-t="h1">People Helping People – Steun vanuit Nederland</h1>
         <p data-t="p1">Vanuit Nederland zetten wij ons direct in voor Oekraïense militairen en burgers met rolstoelen, medische hulp, revalidatie en persoonlijke aandacht.</p>
+        <p data-t="mission2">Ukraine Hope One wil mensen verbinden: hulp waar die nodig is, met respect, waardigheid en aandacht voor ieder mens.</p>
       </section>
 
       <section id="hulp" class="box">
         <h2 data-t="h2">Wat wij doen</h2>
+        <p data-t="whatIntro">We richten ons op praktische, menselijke ondersteuning. De hulp wordt afgestemd op concrete behoeften en wat verantwoord beschikbaar is.</p>
         <div class="grid">
           <div class="sub-box">
-            <h4 data-t="b1t">Rolstoelen &amp; Mobiliteit</h4>
+            <h4 data-t="b1t">Rolstoelen & Mobiliteit</h4>
             <p data-t="b1p">Inzameling en levering van rolstoelen en hulpmiddelen voor gewonde militairen en burgers.</p>
           </div>
           <div class="sub-box">
-            <h4 data-t="b2t">Transport &amp; Medische Hulp</h4>
+            <h4 data-t="b2t">Transport & Medische Hulp</h4>
             <p data-t="b2p">Direct vervoer van medische benodigdheden, apparatuur en dagelijkse levensbehoeften.</p>
           </div>
           <div class="sub-box">
-            <h4 data-t="b3t">Revalidatie &amp; Activiteiten</h4>
+            <h4 data-t="b3t">Revalidatie & Activiteiten</h4>
             <p data-t="b3p">Ondersteuning bij herstel, sociale bijeenkomsten en mentale kracht.</p>
           </div>
           <div class="sub-box">
-            <h4 data-t="b4t">Menselijke Steun &amp; Community</h4>
+            <h4 data-t="b4t">Menselijke Steun & Community</h4>
             <p data-t="b4p">Persoonlijke betrokkenheid en verbinding tussen Nederland en Oekraïne.</p>
           </div>
+          <div class="sub-box">
+            <h4 data-t="b5t">Hulp voor gezinnen</h4>
+            <p data-t="b5p">Aandacht voor gezinnen die door de oorlog hun huis, inkomen of vertrouwde omgeving zijn kwijtgeraakt.</p>
+          </div>
+          <div class="sub-box">
+            <h4 data-t="b6t">Samenwerking en vrijwilligers</h4>
+            <p data-t="b6p">We willen samenwerken met betrokken vrijwilligers, lokale initiatieven, zorgverleners en betrouwbare partners.</p>
+          </div>
         </div>
+      </section>
+
+      <section id="inzameling" class="box">
+        <h2 data-t="fundTitle">Inzameling voor Oekraïne</h2>
+        <p data-t="fundIntro">Samen kunnen we praktische hulp mogelijk maken. Denk aan bruikbare hulpmiddelen, verzorgingsproducten, medische materialen en financiële bijdragen voor concrete hulpvragen.</p>
+        <div class="grid">
+          <div class="sub-box">
+            <h4 data-t="fund1t">Hulpmiddelen gezocht</h4>
+            <p data-t="fund1p">Heeft u een rolstoel, rollator, looprek, krukken of ander mobiliteitshulpmiddel dat niet meer wordt gebruikt? Meld het aan, zodat we kunnen bekijken of het geschikt is.</p>
+          </div>
+          <div class="sub-box">
+            <h4 data-t="fund2t">Medische en verzorgingsartikelen</h4>
+            <p data-t="fund2p">We horen graag over ongeopende, houdbare en geschikte verzorgings- of medische artikelen. Neem eerst contact op voordat u iets opstuurt.</p>
+          </div>
+          <div class="sub-box">
+            <h4 data-t="fund3t">Transport en logistiek</h4>
+            <p data-t="fund3p">Hulp met opslag, sorteren, inpakken, vervoer of het leggen van contacten kan een groot verschil maken.</p>
+          </div>
+          <div class="sub-box">
+            <h4 data-t="fund4t">Financiële bijdrage</h4>
+            <p data-t="fund4p">Een bijdrage kan helpen bij transport en het aanschaffen van gevraagde benodigdheden. Vraag vooraf naar de actuele actie en betaalgegevens.</p>
+          </div>
+        </div>
+        <p class="notice" data-t="fundNotice">Let op: neem vooraf contact op over goederen en donaties. Zo kunnen we controleren wat op dit moment nodig, toegestaan, veilig te vervoeren en daadwerkelijk bruikbaar is. Plaats hier alleen gecontroleerde betaalgegevens.</p>
       </section>
 
       <section id="meedoen" class="box">
         <h2 data-t="h3">Steun Oekraïense militairen en burgers</h2>
         <p data-t="p3">Wil je bijdragen met hulpmiddelen, vervoer, een donatie of als vrijwilliger? Neem gerust contact met ons op.</p>
+        <div class="grid">
+          <div class="sub-box">
+            <h4 data-t="join1t">Word vrijwilliger</h4>
+            <p data-t="join1p">Help bijvoorbeeld met inzamelen, sorteren, vertalen, administratie, communicatie of transport.</p>
+          </div>
+          <div class="sub-box">
+            <h4 data-t="join2t">Deel onze oproep</h4>
+            <p data-t="join2p">Vertel familie, vrienden, verenigingen en bedrijven over de inzameling. Meer bereik kan meer hulp opleveren.</p>
+          </div>
+        </div>
+        <a href="#contact" class="btn btn-blue" data-t="contactCta">Neem contact op om mee te helpen</a>
+      </section>
+
+      <section id="transparantie" class="box">
+        <h2 data-t="transTitle">Samenwerken met vertrouwen</h2>
+        <p data-t="transIntro">Goede hulp begint met duidelijke afspraken. We willen zorgvuldig omgaan met goederen, donaties, privacy en verwachtingen.</p>
+        <div class="grid">
+          <div class="sub-box">
+            <h4 data-t="trans1t">Duidelijke hulpvragen</h4>
+            <p data-t="trans1p">We streven ernaar vooraf te benoemen voor wie de hulp bedoeld is en welke spullen of ondersteuning nodig zijn.</p>
+          </div>
+          <div class="sub-box">
+            <h4 data-t="trans2t">Zorgvuldige besteding</h4>
+            <p data-t="trans2p">Communiceer bij iedere actie helder over het doel, de bestemming en de gemaakte kosten. Bewaar waar mogelijk bewijsstukken.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="veelgestelde-vragen" class="box">
+        <h2 data-t="faqTitle">Veelgestelde vragen</h2>
+        <div class="side-section">
+          <h4 data-t="faq1q">Kan ik gebruikte hulpmiddelen doneren?</h4>
+          <p data-t="faq1a">Ja, meld eerst wat u heeft en in welke staat het verkeert. Dan kunnen we beoordelen of het geschikt is en of er vraag naar is.</p>
+        </div>
+        <div class="side-section">
+          <h4 data-t="faq2q">Kan ik helpen zonder geld te doneren?</h4>
+          <p data-t="faq2a">Zeker. Tijd, vervoer, opslag, vertalen, materialen en het delen van informatie zijn ook waardevolle bijdragen.</p>
+        </div>
+        <div class="side-section">
+          <h4 data-t="faq3q">Hoe weet ik wat er op dit moment nodig is?</h4>
+          <p data-t="faq3a">Neem contact op voor de actuele hulpvraag. De behoefte kan veranderen en niet ieder artikel kan veilig of legaal worden vervoerd.</p>
+        </div>
       </section>
 
       <section id="contact" class="box">
         <h2 data-t="h4">Contactgegevens</h2>
-        <p><strong>Ukraine Hope One</strong><br>E-mail: info@ukrhelpnetherlands.orgn.nl<br>Nederland</p>
+        <p><strong>Ukraine Hope One</strong></p>
+        <p class="contact-line">E-mail: <a href="mailto:info@ukrhelpnetherlands.orgn.nl">info@ukrhelpnetherlands.orgn.nl</a></p>
+        <p data-t="country">Nederland</p>
+        <p class="small" data-t="contactNote">Stuur gerust een bericht met uw aanbod, vraag of idee. Vermeld bij goederen bij voorkeur het type, de staat en de hoeveelheid.</p>
       </section>
     </main>
 
-    <aside class="box sidebar">
+    <aside class="box sidebar right-sidebar">
       <h3 data-t="rh">Direct Helpen</h3>
-      <a href="#contact" class="btn btn-yellow" data-t="btn1">Doneer Nu</a>
+      <a href="#inzameling" class="btn btn-yellow" data-t="btn1">Bekijk inzameling</a>
       <a href="#meedoen" class="btn btn-blue" data-t="btn2">Word Vrijwilliger</a>
-      <h3 style="margin-top:1.2rem;" data-t="rf">Focus</h3>
-      <p style="font-size:0.9rem;" data-t="rfp">Rolstoelen, revalidatie, medische kits en directe steun voor herstel.</p>
+
+      <h3 data-t="rightFocus">Waar we ons op richten</h3>
+      <div class="side-section">
+        <h4 data-t="rf">Focus</h4>
+        <p class="side-copy" data-t="rfp">Rolstoelen, revalidatie, medische kits en directe steun voor herstel.</p>
+      </div>
+      <div class="side-section">
+        <h4 data-t="right3t">Winter- en basisbenodigdheden</h4>
+        <p class="side-copy" data-t="right3p">Afhankelijk van de actuele hulpvraag kan er behoefte zijn aan warme kleding, dekens, hygiëneproducten en andere basisartikelen.</p>
+      </div>
+      <div class="side-section">
+        <h4 data-t="right4t">Hulp voor kinderen en families</h4>
+        <p class="side-copy" data-t="right4p">Ook kinderen en gezinnen hebben behoefte aan veiligheid, dagelijkse benodigdheden, steun en perspectief.</p>
+      </div>
+
+      <h3 data-t="rightHow">Zo kunt u helpen</h3>
+      <div class="side-section">
+        <p class="side-copy" data-t="rightHowText">1. Neem contact op. 2. Bespreek wat nodig is. 3. Stem af hoe uw bijdrage veilig en passend kan worden ingezet.</p>
+      </div>
+      <a href="#contact" class="btn btn-light" data-t="btn3">Stel een vraag</a>
+
+      <h3 data-t="rightShare">Samen bereiken we meer</h3>
+      <p class="side-copy" data-t="rightShareText">Deel de website en vertel anderen over Ukraine Hope One. Betrokkenheid begint vaak met één gesprek.</p>
     </aside>
   </div>
 
-  <footer class="box">&copy; 2026 Ukraine Hope One &bull; ukrhelpnetherlands.orgn.nl</footer>
+  <footer class="box">© 2026 Ukraine Hope One • ukrhelpnetherlands.orgn.nl</footer>
 
   <script>
-    const d = {
+    const translations = {
       nl: {
-        menu: "Menu", n1: "Onze Missie", n2: "Wat Wij Doen", n3: "Doe Mee", n4: "Contact",
-        h1: "People Helping People – Steun vanuit Nederland",
-        p1: "Vanuit Nederland zetten wij ons direct in voor Oekraïense militairen en burgers met rolstoelen, medische hulp, revalidatie en persoonlijke aandacht.",
-        h2: "Wat wij doen",
-        b1t: "Rolstoelen & Mobiliteit", b1p: "Inzameling en levering van rolstoelen en hulpmiddelen voor gewonde militairen en burgers.",
-        b2t: "Transport & Medische Hulp", b2p: "Direct vervoer van medische benodigdheden, apparatuur en dagelijkse levensbehoeften.",
-        b3t: "Revalidatie & Activiteiten", b3p: "Ondersteuning bij herstel, sociale bijeenkomsten en mentale kracht.",
-        b4t: "Menselijke Steun & Community", b4p: "Persoonlijke betrokkenheid en verbinding tussen Nederland en Oekraïne.",
-        h3: "Steun Oekraïense militairen en burgers",
-        p3: "Wil je bijdragen met hulpmiddelen, vervoer, een donatie of als vrijwilliger? Neem gerust contact met ons op.",
-        h4: "Contactgegevens", rh: "Direct Helpen", btn1: "Doneer Nu", btn2: "Word Vrijwilliger",
-        rf: "Focus", rfp: "Rolstoelen, revalidatie, medische kits en directe steun voor herstel."
+        menu:"Menu", n1:"Onze Missie", n2:"Wat Wij Doen", n3:"Doe Mee", n4:"Contact", n5:"Inzameling", n6:"Samen & transparant", n7:"Veelgestelde vragen",
+        h1:"People Helping People – Steun vanuit Nederland",
+        p1:"Vanuit Nederland zetten wij ons direct in voor Oekraïense militairen en burgers met rolstoelen, medische hulp, revalidatie en persoonlijke aandacht.",
+        mission2:"Ukraine Hope One wil mensen verbinden: hulp waar die nodig is, met respect, waardigheid en aandacht voor ieder mens.",
+        h2:"Wat wij doen", whatIntro:"We richten ons op praktische, menselijke ondersteuning. De hulp wordt afgestemd op concrete behoeften en wat verantwoord beschikbaar is.",
+        b1t:"Rolstoelen & Mobiliteit", b1p:"Inzameling en levering van rolstoelen en hulpmiddelen voor gewonde militairen en burgers.",
+        b2t:"Transport & Medische Hulp", b2p:"Direct vervoer van medische benodigdheden, apparatuur en dagelijkse levensbehoeften.",
+        b3t:"Revalidatie & Activiteiten", b3p:"Ondersteuning bij herstel, sociale bijeenkomsten en mentale kracht.",
+        b4t:"Menselijke Steun & Community", b4p:"Persoonlijke betrokkenheid en verbinding tussen Nederland en Oekraïne.",
+        b5t:"Hulp voor gezinnen", b5p:"Aandacht voor gezinnen die door de oorlog hun huis, inkomen of vertrouwde omgeving zijn kwijtgeraakt.",
+        b6t:"Samenwerking en vrijwilligers", b6p:"We willen samenwerken met betrokken vrijwilligers, lokale initiatieven, zorgverleners en betrouwbare partners.",
+        fundTitle:"Inzameling voor Oekraïne", fundIntro:"Samen kunnen we praktische hulp mogelijk maken. Denk aan bruikbare hulpmiddelen, verzorgingsproducten, medische materialen en financiële bijdragen voor concrete hulpvragen.",
+        fund1t:"Hulpmiddelen gezocht", fund1p:"Heeft u een rolstoel, rollator, looprek, krukken of ander mobiliteitshulpmiddel dat niet meer wordt gebruikt? Meld het aan, zodat we kunnen bekijken of het geschikt is.",
+        fund2t:"Medische en verzorgingsartikelen", fund2p:"We horen graag over ongeopende, houdbare en geschikte verzorgings- of medische artikelen. Neem eerst contact op voordat u iets opstuurt.",
+        fund3t:"Transport en logistiek", fund3p:"Hulp met opslag, sorteren, inpakken, vervoer of het leggen van contacten kan een groot verschil maken.",
+        fund4t:"Financiële bijdrage", fund4p:"Een bijdrage kan helpen bij transport en het aanschaffen van gevraagde benodigdheden. Vraag vooraf naar de actuele actie en betaalgegevens.",
+        fundNotice:"Let op: neem vooraf contact op over goederen en donaties. Zo kunnen we controleren wat op dit moment nodig, toegestaan, veilig te vervoeren en daadwerkelijk bruikbaar is. Plaats hier alleen gecontroleerde betaalgegevens.",
+        h3:"Steun Oekraïense militairen en burgers", p3:"Wil je bijdragen met hulpmiddelen, vervoer, een donatie of als vrijwilliger? Neem gerust contact met ons op.",
+        join1t:"Word vrijwilliger", join1p:"Help bijvoorbeeld met inzamelen, sorteren, vertalen, administratie, communicatie of transport.",
+        join2t:"Deel onze oproep", join2p:"Vertel familie, vrienden, verenigingen en bedrijven over de inzameling. Meer bereik kan meer hulp opleveren.",
+        contactCta:"Neem contact op om mee te helpen", transTitle:"Samenwerken met vertrouwen", transIntro:"Goede hulp begint met duidelijke afspraken. We willen zorgvuldig omgaan met goederen, donaties, privacy en verwachtingen.",
+        trans1t:"Duidelijke hulpvragen", trans1p:"We streven ernaar vooraf te benoemen voor wie de hulp bedoeld is en welke spullen of ondersteuning nodig zijn.",
+        trans2t:"Zorgvuldige besteding", trans2p:"Communiceer bij iedere actie helder over het doel, de bestemming en de gemaakte kosten. Bewaar waar mogelijk bewijsstukken.",
+        faqTitle:"Veelgestelde vragen", faq1q:"Kan ik gebruikte hulpmiddelen doneren?", faq1a:"Ja, meld eerst wat u heeft en in welke staat het verkeert. Dan kunnen we beoordelen of het geschikt is en of er vraag naar is.",
+        faq2q:"Kan ik helpen zonder geld te doneren?", faq2a:"Zeker. Tijd, vervoer, opslag, vertalen, materialen en het delen van informatie zijn ook waardevolle bijdragen.",
+        faq3q:"Hoe weet ik wat er op dit moment nodig is?", faq3a:"Neem contact op voor de actuele hulpvraag. De behoefte kan veranderen en niet ieder artikel kan veilig of legaal worden vervoerd.",
+        h4:"Contactgegevens", country:"Nederland", contactNote:"Stuur gerust een bericht met uw aanbod, vraag of idee. Vermeld bij goederen bij voorkeur het type, de staat en de hoeveelheid.",
+        rh:"Direct Helpen", btn1:"Bekijk inzameling", btn2:"Word Vrijwilliger", btn3:"Stel een vraag", rightFocus:"Waar we ons op richten",
+        rf:"Focus", rfp:"Rolstoelen, revalidatie, medische kits en directe steun voor herstel.",
+        leftTitle:"Waar hulp nodig is", left1t:"Mobiliteit en zelfstandigheid", left1p:"Rolstoelen, rollators, krukken en andere hulpmiddelen helpen mensen hun zelfstandigheid terug te krijgen.",
+        left2t:"Medische en dagelijkse benodigdheden", left2p:"We brengen hulpvragen en beschikbare materialen bij elkaar en kijken wat veilig en bruikbaar vervoerd kan worden.",
+        left3t:"Menselijke aandacht", left3p:"Een bezoek, een luisterend oor en contact blijven belangrijk tijdens herstel en revalidatie.",
+        right3t:"Winter- en basisbenodigdheden", right3p:"Afhankelijk van de actuele hulpvraag kan er behoefte zijn aan warme kleding, dekens, hygiëneproducten en andere basisartikelen.",
+        right4t:"Hulp voor kinderen en families", right4p:"Ook kinderen en gezinnen hebben behoefte aan veiligheid, dagelijkse benodigdheden, steun en perspectief.",
+        rightHow:"Zo kunt u helpen", rightHowText:"1. Neem contact op. 2. Bespreek wat nodig is. 3. Stem af hoe uw bijdrage veilig en passend kan worden ingezet.",
+        rightShare:"Samen bereiken we meer", rightShareText:"Deel de website en vertel anderen over Ukraine Hope One. Betrokkenheid begint vaak met één gesprek."
       },
       en: {
-        menu: "Menu", n1: "Our Mission", n2: "What We Do", n3: "Get Involved", n4: "Contact",
-        h1: "People Helping People – Support from the Netherlands",
-        p1: "From the Netherlands, we directly support Ukrainian soldiers and civilians with wheelchairs, medical aid, rehabilitation, and personal care.",
-        h2: "What We Do",
-        b1t: "Wheelchairs & Mobility", b1p: "Collection and delivery of wheelchairs and mobility equipment for wounded soldiers and civilians.",
-        b2t: "Transport & Medical Aid", b2p: "Direct transport of medical supplies, equipment, and daily necessities.",
-        b3t: "Rehabilitation & Activities", b3p: "Support for recovery, social gatherings, and mental resilience.",
-        b4t: "Human Support & Community", b4p: "Personal involvement connecting people in the Netherlands and Ukraine.",
-        h3: "Support Ukrainian Soldiers and Civilians",
-        p3: "Would you like to contribute with equipment, transport, a donation, or as a volunteer? Feel free to contact us.",
-        h4: "Contact Information", rh: "Help Directly", btn1: "Donate Now", btn2: "Become a Volunteer",
-        rf: "Focus", rfp: "Wheelchairs, rehabilitation, medical kits, and direct recovery support."
+        menu:"Menu", n1:"Our Mission", n2:"What We Do", n3:"Get Involved", n4:"Contact", n5:"Collection Drive", n6:"Working Transparently", n7:"Frequently Asked Questions",
+        h1:"People Helping People – Support from the Netherlands",
+        p1:"From the Netherlands, we support Ukrainian service members and civilians with wheelchairs, medical aid, rehabilitation, and personal care.",
+        mission2:"Ukraine Hope One aims to connect people: providing help where it is needed, with respect, dignity, and care for every person.",
+        h2:"What We Do", whatIntro:"We focus on practical, people-centred support. Assistance is matched to specific needs and to what can responsibly be provided.",
+        b1t:"Wheelchairs & Mobility", b1p:"Collecting and delivering wheelchairs and mobility aids for wounded service members and civilians.",
+        b2t:"Transport & Medical Aid", b2p:"Transporting medical supplies, equipment, and everyday essentials.",
+        b3t:"Rehabilitation & Activities", b3p:"Supporting recovery, social activities, and mental resilience.",
+        b4t:"Human Support & Community", b4p:"Personal involvement and connections between people in the Netherlands and Ukraine.",
+        b5t:"Support for Families", b5p:"Care for families who have lost their homes, income, or familiar surroundings because of the war.",
+        b6t:"Partnerships & Volunteers", b6p:"We aim to work with committed volunteers, local initiatives, care providers, and reliable partners.",
+        fundTitle:"Collection Drive for Ukraine", fundIntro:"Together, we can make practical assistance possible. This may include suitable mobility aids, care products, medical supplies, and financial contributions for specific needs.",
+        fund1t:"Mobility Aids Wanted", fund1p:"Do you have an unused wheelchair, walker, walking frame, crutches, or other mobility aid? Tell us about it so we can assess its condition and suitability.",
+        fund2t:"Medical & Care Supplies", fund2p:"We welcome enquiries about suitable, unopened and in-date care or medical items. Please contact us before sending anything.",
+        fund3t:"Transport & Logistics", fund3p:"Help with storage, sorting, packing, transport, or making useful connections can make a real difference.",
+        fund4t:"Financial Contribution", fund4p:"A contribution may help cover transport or purchase requested essentials. Please ask us for the current campaign details and verified payment information first.",
+        fundNotice:"Please contact us before donating goods or money. This helps us check what is currently needed, permitted, safe to transport, and genuinely useful. Only publish verified payment details here.",
+        h3:"Support Ukrainian Service Members and Civilians", p3:"Would you like to contribute equipment, transport, a donation, or volunteer time? Please get in touch.",
+        join1t:"Become a Volunteer", join1p:"You could help with collecting, sorting, translation, administration, communications, or transport.",
+        join2t:"Share Our Appeal", join2p:"Tell family, friends, clubs, and businesses about the collection. Reaching more people can make more help possible.",
+        contactCta:"Contact us to get involved", transTitle:"Working Together with Trust", transIntro:"Good support starts with clear agreements. We aim to handle goods, donations, privacy, and expectations responsibly.",
+        trans1t:"Clear Requests for Help", trans1p:"We aim to explain in advance who the assistance is for and what items or support are needed.",
+        trans2t:"Responsible Use of Funds", trans2p:"For each campaign, communicate its purpose, destination, and costs clearly. Keep supporting records wherever possible.",
+        faqTitle:"Frequently Asked Questions", faq1q:"Can I donate used mobility aids?", faq1a:"Yes. First tell us what you have and its condition. We can then assess whether it is suitable and currently needed.",
+        faq2q:"Can I help without donating money?", faq2a:"Absolutely. Time, transport, storage, translation, materials, and sharing information are all valuable contributions.",
+        faq3q:"How do I find out what is currently needed?", faq3a:"Contact us for the current request. Needs can change, and not every item can be transported safely or legally.",
+        h4:"Contact Information", country:"The Netherlands", contactNote:"Feel free to send us a message with your offer, question, or idea. For donated goods, please include the type, condition, and quantity.",
+        rh:"Help Directly", btn1:"View Collection Drive", btn2:"Become a Volunteer", btn3:"Ask a Question", rightFocus:"Our Areas of Focus",
+        rf:"Focus", rfp:"Wheelchairs, rehabilitation, medical kits, and direct support for recovery.",
+        leftTitle:"Where Help Is Needed", left1t:"Mobility and Independence", left1p:"Wheelchairs, walkers, crutches, and other aids can help people regain independence.",
+        left2t:"Medical and Everyday Essentials", left2p:"We connect requests for help with available items and consider what can be transported safely and usefully.",
+        left3t:"Human Connection", left3p:"A visit, a listening ear, and personal contact remain important during recovery and rehabilitation.",
+        right3t:"Winter and Essential Supplies", right3p:"Depending on current requests, there may be a need for warm clothing, blankets, hygiene products, and other essentials.",
+        right4t:"Support for Children and Families", right4p:"Children and families also need safety, everyday essentials, support, and hope for the future.",
+        rightHow:"How You Can Help", rightHowText:"1. Contact us. 2. Discuss what is needed. 3. Agree how your contribution can be used safely and appropriately.",
+        rightShare:"Together We Can Do More", rightShareText:"Share this website and tell others about Ukraine Hope One. Getting involved often starts with one conversation."
       },
       ua: {
-        menu: "Меню", n1: "Наша Місія", n2: "Що Ми Робимо", n3: "Долучитися", n4: "Контакти",
-        h1: "Люди допомагають людям – Підтримка з Нідерландів",
-        p1: "З Нідерландів ми напряму підтримуємо українських військових та цивільних кріслами колісними, медичною допомогою, реабілітацією та турботою.",
-        h2: "Що ми робимо",
-        b1t: "Крісла колісні та мобільність", b1p: "Збір та доставка крісел колісних і засобів реабілітації для поранених військових та цивільних.",
-        b2t: "Транспорт та медична допомога", b2p: "Пряме перевезення медикаментів, обладнання та речей першої необхідності.",
-        b3t: "Реабілітація та заходи", b3p: "Підтримка у відновленні, спільні зустрічі та психологічна стійкість.",
-        b4t: "Людяна підтримка та спільнота", b4p: "Особиста участь і зв'язок між Нідерландами та Україною.",
-        h3: "Підтримайте українських військових та цивільних",
-        p3: "Бажаєте допомогти обладнанням, транспортом, пожертвою або як волонтер? Зв'яжіться з нами.",
-        h4: "Контактна інформація", rh: "Допомогти зараз", btn1: "Підтримати", btn2: "Стати волонтером",
+        menu:"Меню", n1:"Наша місія", n2:"Чим ми займаємося", n3:"Долучитися", n4:"Контакти", n5:"Збір допомоги", n6:"Прозора співпраця", n7:"Поширені запитання",
+        h1:"Люди допомагають людям — підтримка з Нідерландів",
+        p1:"З Нідерландів ми підтримуємо українських військовослужбовців і цивільних: кріслами колісними, медичною допомогою, реабілітацією та особистою турботою.",
+        mission2:"Ukraine Hope One прагне об’єднувати людей і надавати допомогу там, де вона потрібна, з повагою, гідністю та турботою про кожного.",
+        h2:"Чим ми займаємося", whatIntro:"Ми зосереджуємося на практичній допомозі та людській підтримці. Допомога узгоджується з конкретними потребами й тим, що можна відповідально надати.",
+        b1t:"Крісла колісні та мобільність", b1p:"Збір і передача крісел колісних та засобів мобільності для поранених військовослужбовців і цивільних.",
+        b2t:"Транспорт і медична допомога", b2p:"Перевезення медичних засобів, обладнання та речей першої необхідності.",
+        b3t:"Реабілітація та заходи", b3p:"Підтримка відновлення, соціальних зустрічей і психологічної стійкості.",
+        b4t:"Людська підтримка та спільнота", b4p:"Особиста участь і зв’язок між людьми в Нідерландах та Україні.",
+        b5t:"Підтримка родин", b5p:"Допомога родинам, які через війну втратили житло, дохід або звичне середовище.",
+        b6t:"Партнерство та волонтери", b6p:"Ми прагнемо співпрацювати з волонтерами, місцевими ініціативами, медичними працівниками та надійними партнерами.",
+        fundTitle:"Збір допомоги для України", fundIntro:"Разом ми можемо організувати практичну допомогу: засоби мобільності, товари для догляду, медичні матеріали та фінансову підтримку конкретних потреб.",
+        fund1t:"Потрібні засоби мобільності", fund1p:"Маєте крісло колісне, ходунки, милиці чи інший засіб мобільності, яким більше не користуєтеся? Повідомте нам, щоб ми могли оцінити його стан і придатність.",
+        fund2t:"Медичні товари та засоби догляду", fund2p:"Ми готові розглянути пропозиції щодо відповідних нерозпакованих товарів із чинним терміном придатності. Будь ласка, зв’яжіться з нами перед відправленням.",
+        fund3t:"Транспорт і логістика", fund3p:"Допомога зі зберіганням, сортуванням, пакуванням, перевезенням або корисними контактами може мати велике значення.",
+        fund4t:"Фінансовий внесок", fund4p:"Внесок може допомогти оплатити перевезення або придбати необхідні речі. Спершу запитайте про актуальну кампанію та перевірені платіжні реквізити.",
+        fundNotice:"Будь ласка, зв’яжіться з нами перед передачею речей або коштів. Так ми зможемо перевірити, що зараз потрібно, дозволено, безпечно перевозити та справді корисно. Публікуйте тут лише перевірені платіжні реквізити.",
+        h3:"Підтримайте українських військовослужбовців і цивільних", p3:"Бажаєте допомогти обладнанням, транспортом, пожертвою або волонтерською працею? Зв’яжіться з нами.",
+        join1t:"Станьте волонтером", join1p:"Допомагайте зі збором, сортуванням, перекладом, адміністративними справами, комунікацією або транспортом.",
+        join2t:"Поширте наше звернення", join2p:"Розкажіть родині, друзям, організаціям і компаніям про збір. Більше людей — більше можливостей допомогти.",
+        contactCta:"Зв’яжіться з нами, щоб долучитися", transTitle:"Співпраця на засадах довіри", transIntro:"Якісна допомога починається з чітких домовленостей. Ми прагнемо відповідально ставитися до речей, пожертв, приватності та очікувань.",
+        trans1t:"Чіткі потреби", trans1p:"Ми прагнемо заздалегідь пояснювати, кому призначена допомога та які речі або підтримка потрібні.",
+        trans2t:"Відповідальне використання коштів", trans2p:"Для кожної кампанії чітко повідомляйте її мету, призначення та витрати. За можливості зберігайте підтвердні документи.",
+        faqTitle:"Поширені запитання", faq1q:"Чи можна передати вживані засоби мобільності?", faq1a:"Так. Спочатку повідомте, що саме маєте та в якому воно стані. Ми зможемо оцінити придатність і актуальну потребу.",
+        faq2q:"Чи можу я допомогти без грошової пожертви?", faq2a:"Звичайно. Час, транспорт, місце для зберігання, переклад, матеріали та поширення інформації — також цінна допомога.",
+        faq3q:"Як дізнатися, що потрібно зараз?", faq3a:"Зв’яжіться з нами, щоб уточнити актуальні потреби. Вони можуть змінюватися, а не всі речі можна безпечно або законно перевозити.",
+        h4:"Контактна інформація", country:"Нідерланди", contactNote:"Напишіть нам про вашу пропозицію, запитання чи ідею. Якщо пропонуєте речі, вкажіть їхній тип, стан і кількість.",
+        rh:"Допомогти зараз", btn1:"Переглянути збір", btn2:"Стати волонтером", btn3:"Поставити запитання", rightFocus:"Наші напрями допомоги",
+        rf:"Основні напрями", rfp:"Крісла колісні, реабілітація, медичні набори та безпосередня підтримка відновлення.",
+        leftTitle:"Де потрібна допомога", left1t:"Мобільність і самостійність", left1p:"Крісла колісні, ходунки, милиці та інші засоби допомагають людям відновити самостійність.",
+        left2t:"Медичні товари та речі першої потреби", left2p:"Ми поєднуємо запити про допомогу з наявними речами та з’ясовуємо, що можна безпечно й доцільно перевезти.",
+        left3t:"Людська увага", left3p:"Відвідування, уважне слухання та особисте спілкування важливі під час відновлення й реабілітації.",
+        right3t:"Зимові речі та товари першої потреби", right3p:"Залежно від актуальних запитів можуть бути потрібні теплий одяг, ковдри, засоби гігієни та інші необхідні речі.",
+        right4t:"Підтримка дітей і родин", right4p:"Дітям і родинам також потрібні безпека, речі повсякденного вжитку, підтримка та надія на майбутнє.",
+        rightHow:"Як ви можете допомогти", rightHowText:"1. Зв’яжіться з нами. 2. Обговоріть потреби. 3. Узгодьте, як безпечно та належно використати вашу допомогу.",
+        rightShare:"Разом ми можемо більше", rightShareText:"Поширюйте цей сайт і розповідайте іншим про Ukraine Hope One. Участь часто починається з однієї розмови."
+      }
+    };
+
+    function setLang(lang, button) {
+      const dict = translations[lang] || translations.nl;
+      document.documentElement.lang = lang === "ua" ? "uk" : lang;
+      document.querySelectorAll("[data-t]").forEach(el => {
+        const key = el.getAttribute("data-t");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.remove("active"));
+      if (button) button.classList.add("active");
+      else {
+        const active = document.querySelector('.lang-btn[onclick*="' + lang + '"]');
+        if (active) active.classList.add("active");
+      }
+    }
+  </script>
+</body>
+</html>
