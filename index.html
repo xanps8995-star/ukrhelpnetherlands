@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ukraine Help Netherlands – Hulp vanuit Nederland</title>
+  <style>
+    :root {
+      --ua-blue: #0057B7;
+      --ua-blue-dark: #004494;
+      --ua-yellow: #FFD700;
+      --bg-light: #f4f6f9;
+      --text-dark: #1f2937;
+      --text-muted: #4b5563;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* Bovenste header */
+    header {
+      background: linear-gradient(135deg, var(--ua-blue) 0%, var(--ua-blue-dark) 100%);
+      color: var(--white);
+      padding: 1.5rem 2rem;
+      border-bottom: 5px solid var(--ua-yellow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--ua-yellow);
+    }
+
+    .header-tagline {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    /* Hoofdindeling met linker- en rechterbalk */
+    .layout-container {
+      display: grid;
+      grid-template-columns: 240px 1fr 260px;
+      gap: 1.5rem;
+      max-width: 1400px;
+      margin: 1.5rem auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Zijbalken (Links & Rechts) */
+    .sidebar {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      height: fit-content;
+      position: sticky;
+      top: 1.5rem;
+    }
+
+    .sidebar h3 {
+      font-size: 1.05rem;
+      color: var(--ua-blue);
+      border-bottom: 2px solid var(--ua-yellow);
+      padding-bottom: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Linker navigatiebalk */
+    .nav-list {
+      list-style: none;
+    }
+
+    .nav-list li {
+      margin-bottom: 0.5rem;
+    }
+
+    .nav-list a {
+      display: block;
+      padding: 0.6rem 0.8rem;
+      color: var(--text-dark);
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 500;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-list a:hover {
+      background-color: #eef4fc;
+      color: var(--ua-blue);
+    }
+
+    /* Middenkolom (Hoofdinhoud) */
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .hero {
+      border-left: 6px solid var(--ua-blue);
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      color: var(--ua-blue);
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .card h2 {
+      font-size: 1.4rem;
+      color: var(--ua-blue);
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      margin-bottom: 1rem;
+      color: var(--text-muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .info-box {
+      background: var(--bg-light);
+      padding: 1rem;
+      border-radius: 8px;
+      border-top: 3px solid var(--ua-blue);
+    }
+
+    .info-box h4 {
+      margin-bottom: 0.4rem;
+      color: var(--text-dark);
+    }
+
+    /* Knoppen & Rechter actie-zijbalk */
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      font-weight: 700;
+      text-decoration: none;
+      margin-bottom: 0.75rem;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background-color: var(--ua-yellow);
+      color: #111827;
+    }
+
+    .btn-secondary {
+      background-color: var(--ua-blue);
+      color: var(--white);
+    }
+
+    .status-item {
+      font-size: 0.9rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .status-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    /* Responsive voor tablets en mobiel */
+    @media (max-width: 992px) {
+      .layout-container {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Ukraine Help <span>Netherlands</span></div>
+    <div class="header-tagline">Directe humanitaire hulp &amp; ondersteuning vanuit Nederland</div>
+  </header>
+
+  <div class="layout-container">
+    
+    <!-- LINKER ZIJBALK (Navigatie) -->
+    <aside class="sidebar">
+      <h3>Menu</h3>
+      <ul class="nav-list">
+        <li><a href="#missie">Onze Missie</a></li>
+        <li><a href="#hulpgoederen">Hulpgoederen &amp; Transport</a></li>
+        <li><a href="#vrijwilligers">Vrijwilligerswerk</a></li>
+        <li><a href="#contact">Contact &amp; Gegevens</a></li>
+      </ul>
+    </aside>
+
+    <!-- MIDDENKOLOM (Hoofdinhoud) -->
+    <main class="main-content">
+      <section id="missie" class="card hero">
+        <h1>Samen bouwen aan directe steun voor Oekraïne</h1>
+        <p>Vanuit Nederland organiseren wij transporten, verzamelen we essentiële hulpgoederen en bieden we praktische ondersteuning waar die het hardst nodig is.</p>
+        <p><em>(Pas deze tekst eenvoudig aan met jullie eigen verhaal, foto's en actuele projecten.)</em></p>
+      </section>
+
+      <section id="hulpgoederen" class="card">
+        <h2>Wat wij doen</h2>
+        <p>Onze hulp richt zich op snelle, transparante en directe levering aan lokale partners en gemeenschappen.</p>
+        <div class="grid-2">
+          <div class="info-box">
+            <h4>Hulptransporten</h4>
+            <p>Inzameling en vervoer van medische middelen, generatoren, kleding en voedselpakketten vanuit Nederland.</p>
+          </div>
+          <div class="info-box">
+            <h4>Lokale Ondersteuning</h4>
+            <p>Hulp bij opvang, integratie en praktische benodigdheden voor ontheemden in Nederland en ter plaatse.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="vrijwilligers" class="card">
+        <h2>Doe mee als vrijwilliger of partner</h2>
+        <p>Heb je opslagruimte, vervoer, tijd om dozen in te pakken of wil je als organisatie samenwerken? Neem direct contact met ons op via de gegevens hieronder.</p>
+      </section>
+
+      <section id="contact" class="card">
+        <h2>Contactgegevens</h2>
+        <p><strong>E-mail:</strong> info@ukrhelpnetherlands.orgn.nl<br>
+        <strong>Locatie:</strong> Nederland<br>
+        <strong>KVK / ANBI:</strong> [Vul hier eventueel jullie gegevens in]</p>
+      </section>
+    </main>
+
+    <!-- RECHTER ZIJBALK (Acties & Updates) -->
+    <aside class="sidebar">
+      <h3>Direct Helpen</h3>
+      <a href="#contact" class="btn btn-primary">Doneer Nu</a>
+      <a href="#vrijwilligers" class="btn btn-secondary">Word Vrijwilliger</a>
+
+      <h3 style="margin-top: 1.5rem;">Actuele Status</h3>
+      <div class="status-item">
+        <strong>Volgend transport:</strong><br>
+        In voorbereiding – nog ruimte voor medische hulpmiddelen.
+      </div>
+      <div class="status-item">
+        <strong>Meest gevraagd:</strong><br>
+        EHBO-kits, warme dekens, powerbanks en houdbaar voedsel.
+      </div>
+    </aside>
+
+  </div>
+
+  <footer>
+    &copy; 2026 Ukraine Help Netherlands (ukrhelpnetherlands.orgn.nl)
+  </footer>
+
+</body>
+</html>
